@@ -1,0 +1,141 @@
+Chapter 1 : 
+-----------
+REST Assured:  is a Java DSL (Domain Specific Language) for simplifying testing of REST based services built on top of HTTP Builder. It supports POST, GET, PUT, DELETE, OPTIONS, PATCH and HEAD requests and can be used to validate and verify the response of these requests.
+ 
+Advantages of Rest Assured: 
+-----------------------------
+It is an Open source i.e. free.
+It requires less coding compare to Apache Http Client.
+The initial setup is easy and straightforward before you hit any endpoint.
+Easy parsing and validation of response in JSON and XML.
+The extraction of values and asserting is quite easy using inbuilt Hemcrest Matchers.
+It follows BDD keywords like given(), when(), then() which makes code readable and supports clean coding. This feature is available from version 2.0.
+Rich in syntax.
+Very rich in readymade assertions
+Quick assertion for status code and response time.
+Headers, cookies, Content-Type, etc can be verified on the fly.
+Powerful logging mechanism.
+Can be easily integrated with other Java libraries like TestNG, Junit as Test Framework and Extent Report, Allure Report for reporting purpose.
+Very good support for different authentication mechanisms for APIs.
+Can be integrated with Selenium-Java to achieve End to End automation.
+Supports JsonPath and XmlPath which helps in parsing JSON and XML response. Rest Assured by default integrates both.
+Can be used to verify JSON Schema using JSON Schema Validation library.
+Includes XML schema validation
+Can be integrated with Maven and CICD.
+REST Assured 4.1.2 is released. It adds support for Java 13.
+Supports multi-part form data
+Supports Spring Mock Mvc, Spring Web Test Client, Scala and Kotlin.
+Disadvantages of Rest assured
+---------------------------
+Does not support testing of SOAP APIs explicitly.
+Requires good Java programming knowledge
+No inbuilt reporting. Serenity BDD is a good option here.  
+----------
+
+import  static io.restassured.RestAssured.*;  
+
+/*io.restassured.RestAssured is the main class from the Rest Assured library.
+The static import allows you to call static methods of the RestAssured class without using the class name.
+The * imports all static members (methods and fields).
+
+1. Without static import
+RestAssured.given()
+           .when()
+           .get("https://example.com")
+           .then()
+           .statusCode(200);
+2. With static import
+given()
+    .when()
+    .get("https://example.com")
+    .then()
+    .statusCode(200);
+*/
+import static org.hamcrest.Matchers.*; 
+/*Imports all static matcher methods from org.hamcrest.Matchers.
+Allows you to use matcher methods without writing the class name.
+After this import, you can use:
+equalTo()
+not()
+hasItem()
+containsString()
+greaterThan()
+lessThan()
+nullValue()
+instanceOf()
+
+.then()
+    .statusCode(200)
+    .body("data.id", equalTo(2))
+    .body("data.email", containsString("@reqres.in"));
+    
+S_P1 : contactsApiGet
+import  io.restassured.RestAssured.*; 
+io.restassured.RestAssured is the main class from the Rest Assured library.
+The static import allows you to call static methods of the RestAssured class without using the class name.
+The * imports all static members (methods and fields).
+
+
+Session 2 :
+-------------
+Use of get call 
+-> Query parameter 
+-> Path parameter 
+ -> has map for  Query parameter
+ -> Data provider 
+ -> has map with path parameter 
+ -> BDD 
+ 
+ Session 3:
+ --------- 
+ Non BDD format 
+ if we want to get the return from  
+ 
+ 
+ 
+ SESSION : 04
+ -----------
+ POJO : Plain old java object 
+  java  Object (POJO) --> any other ormat (json /xml/other ) we called serialization  Marsaling 
+  any other format (json /xml / other ) -> POJO : desiralaition Unmarshelling 
+  
+  POST :
+  Req body : JSON
+  
+  POJO --- > json (serialization)
+  Post  --> body (pojo )
+  
+  
+  ----Response (JSON)
+   json ---> pojo (deserialization )
+
+Get : No req  Body : No serialization 
+Response :   Res body json -> Pojo :Desiarization 
+
+
+Post/Put /pach:
+Get :  req  Body -> Json  serialization 
+Response :   Res body json -> Pojo :Desiarization 
+
+delete :
+Req No body : No serialzation 
+Response (json) -> No desrialaization
+------------
+POJO : Plain old java object 
+fields / var : provet variable 
+methods : getter /setter : public 
+const .. : default / parameterized 
+cannot have any parent class /interface 
+can not have any business logic . 
+only data carriers 
+no annotaions 
+can override the mehthod from object parent class in java 
+example of encapulcation. 
+
+LOMO
+
+
+ SESSION : 05
+ -----------_Deserialization_JSONTOPOJO_ObjectMapper_PUT_DELETE_BookingAPITests.mp4
+
+ 
