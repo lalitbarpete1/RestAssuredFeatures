@@ -57,8 +57,8 @@ public class UpdateUserTest {
 			.assertThat()
 			.statusCode(200)
 			.body("id", equalTo(userid))
-			.body("name", equalTo("Lalit Bhai"))
-			.body("gender", equalTo("male"));
+			.body("name", equalTo(userdata.getName()))
+			.body("gender", equalTo(userdata.getGender()));
 	//Step 4 check the update value  using the get call  
 	given().log().all()
 		.header("Authorization", "Bearer 4c154a79a01fbdb5114f1729760d3c5d907b69ba4e596adf47b976ac881eae11")
@@ -69,8 +69,8 @@ public class UpdateUserTest {
 		.assertThat()
 		.statusCode(200)
 		.body("id", equalTo(userid))
-		.body("name", equalTo("Lalit Bhai"))
-		.body("gender", equalTo("male"));
+		.body("name", equalTo(userdata.getName()))
+		.body("gender", equalTo(userdata.getGender()));
 	}
 }
 
