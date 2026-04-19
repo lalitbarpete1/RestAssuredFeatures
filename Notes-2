@@ -1,0 +1,166 @@
+Session 2 :
+-------------
+Use of get call 
+-> Query parameter 
+
+https://reqres.in/api/users?page=2 
+after ? is query paramer we use  for filer the req. 
+
+
+-> Path parameter 
+https://reqres.in/api/users?page=2 
+n/api/users - path paramter 
+
+ 
+ -> has map for  Query parameter
+ 
+ 
+Map is an interface in Java It stores data in: Key → Value pairs Example  page → 2 status → active
+ <String, String>?  This is called Generics It means: 
+ Key type = String
+Value type = String
+So only this is allowed: "userId" → "101"  -> 
+Not allowed: "userId" → 101   ❌ (because 101 is int, not String)
+userQueryMap : This is just a variable name.
+We are creating a variable that will store query parameters.
+
+Name meaning:
+user → related to user API
+Query → query parameters
+Map → map structure
+
+What is new HashMap<String, String>()?
+HashMap is a class that implements the Map interface.
+Map = blueprint
+HashMap = actual implementation
+
+Why HashMap?
+Fast lookup
+No duplicate keys allowed
+Stores data as key-value pairs
+
+"Create a Map that stores String keys and String values, and assign it a HashMap object."
+
+  Map<String,String> userQueryMap = new HashMap<String,String>();
+		userQueryMap.put("name", "naveen");
+		userQueryMap.put("status", "active");
+		userQueryMap.put("gender", "male");
+		
+				given().log().all()
+			.header("Authorization", "Bearer e4b8e1f593dc4a731a153c5ec8cc9b8bbb583ae964ce650a741113091b4e2ac6")
+			.queryParams(userQueryMap)
+			
+ -> Data provider 
+ 
+ public class GetUserPostWithPathParam {
+	
+	@DataProvider
+	public Object[][] getUserData() {
+		return new Object[][] {
+			{7820539, "Vobis absconditus libero qui aequitas."},
+			{7820530, "Harum vehemens consectetur sulum ater cumque."},
+			{7820520, "Saepe tabula varietas tamdiu et recusandae subvenio virgo."}
+		};
+	}
+	
+	
+	@Test(dataProvider = "getUserData")
+	public void getUserPostWithPathParamTest(int userId, String title) {
+		
+		RestAssured.baseURI = "https://gorest.co.in";
+
+		given().log().all()
+			.header("Authorization", "Bearer e4b8e1f593dc4a731a153c5ec8cc9b8bbb583ae964ce650a741113091b4e2ac6")
+			.pathParam("userId", userId)
+		.when()
+			.get("/public/v2/users/{userId}/posts")
+		.then().log().all()
+			.assertThat()
+				.statusCode(200)
+				.and()
+				.body("title", hasItem(title));
+	}
+	
+ -> has map with path parameter 
+ 
+ ublic void getUserWithPathParamUsingHashMapTest() {
+		
+		RestAssured.baseURI = "https://reqres.in";
+		
+//		//https://reqres.in
+//		/api
+//		/users
+//		?page=2
+		
+		Map<String, String> pathParamMap = new HashMap<String, String>();
+		pathParamMap.put("firstpath", "api");
+		pathParamMap.put("secondpath", "users");
+
+
+		given().log().all()
+			.header("Authorization", "Bearer 4c154a79a01fbdb5114f1729760d3c5d907b69ba4e596adf47b976ac881eae11")
+			.pathParams(pathParamMap)
+			.queryParam("page", 2)
+		.when()
+			.get("/{firstpath}/{secondpath}")
+		.then().log().all()
+			.assertThat()
+				.statusCode(200);
+	}
+	
+
+ 
+ 
+ Session 3:
+ --------- 
+ Non BDD format 
+ if we want to get the return from  
+ 
+ 
+ 
+ SESSION : 04
+ -----------
+ POJO : Plain old java object 
+  java  Object (POJO) --> any other ormat (json /xml/other ) we called serialization  Marsaling 
+  any other format (json /xml / other ) -> POJO : desiralaition Unmarshelling 
+  
+  POST :
+  Req body : JSON
+  
+  POJO --- > json (serialization)
+  Post  --> body (pojo )
+  
+  
+  ----Response (JSON)
+   json ---> pojo (deserialization )
+
+Get : No req  Body : No serialization 
+Response :   Res body json -> Pojo :Desiarization 
+
+
+Post/Put /pach:
+Get :  req  Body -> Json  serialization 
+Response :   Res body json -> Pojo :Desiarization 
+
+delete :
+Req No body : No serialzation 
+Response (json) -> No desrialaization
+------------
+POJO : Plain old java object 
+fields / var : provet variable 
+methods : getter /setter : public 
+const .. : default / parameterized 
+cannot have any parent class /interface 
+can not have any business logic . 
+only data carriers 
+no annotaions 
+can override the mehthod from object parent class in java 
+example of encapulcation. 
+
+LOMO
+
+
+ SESSION : 05
+ -----------_Deserialization_JSONTOPOJO_ObjectMapper_PUT_DELETE_BookingAPITests.mp4
+
+ 

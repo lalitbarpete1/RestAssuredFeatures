@@ -1,0 +1,53 @@
+ Session 3:
+ --------- 
+ Non BDD format 
+ if we want to get the return from  
+ 
+ 
+ 
+ SESSION : 04
+ -----------
+ POJO : Plain old java object 
+  java  Object (POJO) --> any other ormat (json /xml/other ) we called serialization  Marsaling 
+  any other format (json /xml / other ) -> POJO : desiralaition Unmarshelling 
+  
+  POST :
+  Req body : JSON
+  
+  POJO --- > json (serialization)
+  Post  --> body (pojo )
+  
+  
+  ----Response (JSON)
+   json ---> pojo (deserialization )
+
+Get : No req  Body : No serialization 
+Response :   Res body json -> Pojo :Desiarization 
+
+
+Post/Put /pach:
+Get :  req  Body -> Json  serialization 
+Response :   Res body json -> Pojo :Desiarization 
+
+delete :
+Req No body : No serialzation 
+Response (json) -> No desrialaization
+------------
+POJO : Plain old java object 
+fields / var : provet variable 
+methods : getter /setter : public 
+const .. : default / parameterized 
+cannot have any parent class /interface 
+can not have any business logic . 
+only data carriers 
+no annotaions 
+can override the mehthod from object parent class in java 
+example of encapulcation. 
+
+LOMO
+
+
+ SESSION : 05
+ -----------_Deserialization_JSONTOPOJO_ObjectMapper_PUT_DELETE_BookingAPITests.mp4
+
+ 

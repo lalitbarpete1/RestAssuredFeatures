@@ -1,0 +1,5 @@
+Json -- Jsonpath 
+xml -- > xml path 
+--------------------------
+Json to pojo : desrilization : jackson -bind
+xml  to pojo : Desirialization : jackson - data format xml 

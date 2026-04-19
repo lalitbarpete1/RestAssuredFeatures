@@ -1,7 +1,6 @@
 package getAPIWithNonBDD;
 
 import java.util.List;
-
 import org.testng.annotations.Test;
 import io.restassured.RestAssured;
 import io.restassured.http.Header;

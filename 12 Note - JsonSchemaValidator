@@ -1,0 +1,5 @@
+Validate the json schema
+1. add dependacy 
+2. convert resonse into the https://transform.tools/json-to-json-schema validator 
+3. do the coding 
+4. Create a new file under sc/resoures getuserjsonsechma

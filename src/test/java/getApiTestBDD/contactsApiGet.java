@@ -35,7 +35,9 @@ public class contactsApiGet {
 				.get("/contacts")
 					.then().log().all()
 						.assertThat()
-							.statusCode(401);
+							.statusCode(401)
+							.and()
+								.body("error", equalTo("Please authenticate."));
 	}
 	@Test (priority =3)
 	public void getcontactAPITestTokenError() {
